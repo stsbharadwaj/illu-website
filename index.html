@@ -1145,9 +1145,9 @@ function offerState(){var t=new Date(),n=t.getFullYear()*10000+(t.getMonth()+1)*
 var ST=offerState(),TEASER=(ST==='before'||ST==='prereg'),PLAN_OFFER=TEASER?'launch':ST,ON_PLAN_OFFER=!!PRICE_BY_OFFER[PLAN_OFFER];
 function priceOf(tier,offer){return (PRICE_BY_OFFER[offer]||PRICE_FULL)[tier];}
 function perPhone(tier,offer,phones){return Math.round(priceOf(tier,offer)/phones);}
-var HERO_PRICE=TEASER?PRICE_FULL.solo:priceOf('solo',ST);
+var HERO_PRICE=priceOf('solo',PLAN_OFFER);
 var PLAY_URL='https://play.google.com/store/apps/details?id=com.moneyledger.app&utm_source=illuapp&utm_medium=site';
-d.getElementById('pr-h2').textContent='Free to use, forever. Pro is a one-time payment, from '+inr(HERO_PRICE)+'.';
+d.getElementById('pr-h2').innerHTML='Free to use, forever. Pro is a one-time payment, from '+inr(HERO_PRICE)+(ON_PLAN_OFFER?' <s style="color:var(--mu);font-weight:400">'+inr(PRICE_FULL.solo)+'</s>':'')+'.';
 d.getElementById('pr-pay').textContent='Pay once. Not '+inr(HERO_PRICE)+' a year.';
 d.getElementById('pr-launchnote').hidden=!TEASER;
 d.getElementById('pr-offer').innerHTML=ST==='full'?'':TEASER?'<div class="offer teaser"><i></i><span>Half price in launch week, 8–14 December.</span></div>':'<div class="offer"><i></i><span>'+OFFER_PILL[ST]+'</span></div>';
