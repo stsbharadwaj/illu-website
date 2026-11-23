@@ -1164,7 +1164,7 @@ d.getElementById('pr-plans').innerHTML=PLANS.map(function(p){var key=p[0],phones
 function applyCta(){var label=CTA_TEXT[ST],full=label?label[0]:'Get ILLU on Google Play',short=label?label[1]:'Get ILLU';
  d.querySelectorAll('[data-cta]').forEach(function(s){s.textContent=full;});
  d.querySelectorAll('[data-cta-short]').forEach(function(s){s.textContent=short;});
- d.querySelectorAll('[data-pro-cta]').forEach(function(a){if(TEASER){a.setAttribute('data-bell','1');a.href='/rang';}else{a.removeAttribute('data-bell');a.href=PLAY_URL;}});
+ d.querySelectorAll('[data-pro-cta]').forEach(function(a){if(ST==='before'){a.setAttribute('data-bell','1');a.href='/rang';}else{a.removeAttribute('data-bell');a.href=PLAY_URL;}});
  d.querySelectorAll('[data-prelaunch]').forEach(function(p){p.style.display=TEASER?'':'none';});
 }
 applyCta();
