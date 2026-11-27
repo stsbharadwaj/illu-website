@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join on ILLU</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0d1512;color:#f2f5f3;margin:0;padding:48px 20px;text-align:center}
+  h1{font-size:1.3rem;margin-bottom:8px}
+  p{color:#a9b3ae;max-width:360px;margin:0 auto 20px}
+  a.button{display:inline-block;background:#2e7d5b;color:#fff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:600}
+  .hint{margin-top:28px;font-size:0.85rem;color:#6e7873}
+</style>
+</head>
+<body>
+  <h1>Opening your ILLU invite&hellip;</h1>
+  <p>If ILLU doesn't open automatically, tap the button below.</p>
+  <a id="open" class="button" href="#">Open in ILLU</a>
+  <p class="hint">Don't have ILLU yet? Ask whoever sent you this link to share the app with you first, then tap this link again.</p>
+<script>
+  // The invite's payload rides in this page's own query string (?d=...), carried straight through
+  // into an intent:// URL that asks Android to open it in ILLU directly - this works without any
+  // server-side lookup and without needing Digital Asset Links verification set up first.
+  var query = window.location.search; // includes leading "?"
+  var intentUrl = "intent://illuapp.in/join" + query + "#Intent;scheme=https;package=com.moneyledger.app.groups;S.browser_fallback_url=" +
+    encodeURIComponent(window.location.href) + ";end";
+  document.getElementById("open").href = intentUrl;
+  if (/Android/i.test(navigator.userAgent)) {
+    window.location.replace(intentUrl);
+  }
+</script>
+</body>
+</html>

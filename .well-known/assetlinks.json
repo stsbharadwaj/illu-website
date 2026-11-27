@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.moneyledger.app.groups",
+      "sha256_cert_fingerprints": [
+        "69:5D:48:CE:D4:B7:0C:26:8A:7F:15:87:05:CF:46:0C:72:00:CD:9F:C1:A9:72:9A:07:9F:A0:DB:70:9E:CB:0A"
+      ]
+    }
+  }
+]
